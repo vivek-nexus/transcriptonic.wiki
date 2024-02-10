@@ -9,8 +9,14 @@
 ## Meeting end scenarios
 1. No transcript during the entire meeting
    1. No one spoke
-   2. Transcript was in manual mode
+   2. Transcripto was in manual mode
 2. No active transcript towards the end of the meeting
 3. Call exited when there was some active transcript
    1. One person
    2. Multiple people
+
+---
+
+## Transcript download methods
+1. Auto download at the end of the meeting
+2. Manual download requested by user, by opening the extension
