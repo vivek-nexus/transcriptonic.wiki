@@ -4,13 +4,15 @@ This guide will walk you through setting up your **TranscripTonic Chrome extensi
 
 > This guide was written with an LLM. Testing and review help is needed.
 
----
+<br />
+<br />
 
 ## What you'll achieve
 
 By following these steps, after each meeting, TranscripTonic will send the meeting details, transcript, and chat messages to your n8n workflow. This workflow will then process the data (e.g., summarize it using an AI model) and create a new item in a specified Notion database, keeping your meeting notes organized and accessible.
 
----
+<br />
+<br />
 
 ## Part 1: Setting up your Notion Database
 
@@ -30,7 +32,8 @@ First, let's prepare your Notion workspace to receive the meeting data.
         * **Chat Messages** (Text or Rich text): To store the chat log.
         * **Meeting ID** (Text): A unique identifier if you want to reference meetings programmatically.
 
----
+<br />
+<br />
 
 ## Part 2: Setting up your n8n Workflow
 
@@ -81,7 +84,8 @@ Now, let's build the n8n workflow that will receive data from TranscripTonic and
             * **Chat Messages:** `{{ $json.chatMessages }}`
             * **Meeting ID:** `{{ $json.meetingStartTimestamp + $json.meetingTitle }}` (You can create a simple unique ID)
 
----
+<br />
+<br />
 
 ## Part 3: Configuring your TranscripTonic Chrome extension (for testing)
 
@@ -99,7 +103,8 @@ Now, let's tell the TranscripTonic Chrome extension where to send the meeting da
     * **Check the box** next to "Automatically post transcript after each meeting, to webhook URL." This ensures your data is sent automatically.
     * Make sure the "**Simple webhook body**" radio button is selected. Your n8n workflow is designed to work with this pre-formatted data.
 
----
+<br />
+<br />
 
 ## Part 4: Test your integration! 🚀
 
@@ -118,7 +123,8 @@ The best way to confirm everything is working is to try it out.
     * Switch back to your n8n workflow. You should see the data flowing through the nodes. The Webhook node should receive data, the OpenAI node should process it (if added), and the Notion node should attempt to create an entry.
     * Check your Notion database to ensure the data appeared correctly.
 
----
+<br />
+<br />
 
 ## Part 5: Activate your n8n Workflow (for live use)
 
@@ -133,7 +139,8 @@ Once you've confirmed everything is working with the Test URL, it's time to acti
     * **Replace the Test URL** in the webhook URL field with the **Production URL** from your n8n Webhook node.
     * Click "Save."
 
----
+<br />
+<br />
 
 ## Troubleshooting tips
 
