@@ -2,8 +2,6 @@
 
 This guide will walk you through setting up your **TranscripTonic Chrome extension** to automatically save your meeting transcripts and chat messages into neatly formatted Google Docs, in your Google Drive.
 
-This guide was written with an LLM, but was edited and reviewed.
-
 ### What you'll achieve
 
 By following these steps, after each meeting, TranscripTonic will send the meeting details, transcript, and chat messages to a Google Docs script you'll set up. This script will then automatically create a new Google Doc in a folder called "TranscripTonic" in your Google Drive, keeping everything tidy and accessible.
@@ -220,7 +218,10 @@ The best way to confirm everything is working is to try it out.
     * You should now see a new folder called "**TranscripTonic**".
     * Inside that folder, you should find a new Google Doc with the title of your test meeting and its date, containing the transcript and chat messages, all nicely formatted!
 
-### Troubleshooting tips
+<br />
+<br />
+
+## Troubleshooting tips
 
 * **No document created?**
 
@@ -234,3 +235,9 @@ The best way to confirm everything is working is to try it out.
     * Ensure you replaced the *entire* script code in `Code.gs` with the latest version provided in this guide. Then, redeploy the script by creating a "New version" (Deploy > Manage deployments > Edit pencil icon > Version: New version > Deploy).
 
 If you follow these steps carefully, you'll have a seamless integration between TranscripTonic and Google Docs.
+
+
+<br />
+<br />
+
+This guide was written with an LLM, but was edited and tested thoroughly for correctness.
