@@ -1,6 +1,8 @@
-# Connecting TranscripTonic to Google Docs: A Step-by-Step Guide
+# Connecting TranscripTonic to Google Docs: A step-by-step guide
 
 This guide will walk you through setting up your **TranscripTonic Chrome extension** to automatically save your meeting transcripts and chat messages into neatly formatted Google Docs, in your Google Drive.
+
+This guide was written with an LLM, but was edited and reviewed.
 
 ### What you'll achieve
 
