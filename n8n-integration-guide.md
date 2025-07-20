@@ -1,18 +1,17 @@
 # Connecting TranscripTonic to Notion via n8n: A step-by-step guide
 
-This guide will walk you through setting up your **TranscripTonic Chrome extension** to automatically process your meeting transcripts and chat messages using n8n, ultimately saving a summarized version to a Notion database.
-
-> This guide was written with an LLM. Testing and review help is needed.
+This guide will walk you through setting up your **TranscripTonic Chrome extension** to automatically process your meeting transcripts and chat messages using n8n, ultimately saving a version to a Notion database.
 
 <br />
 <br />
 
 ## What you'll achieve
 
-By following these steps, after each meeting, TranscripTonic will send the meeting details, transcript, and chat messages to your n8n workflow. This workflow will then process the data (e.g., summarize it using an AI model) and create a new item in a specified Notion database, keeping your meeting notes organized and accessible.
+By following these steps, after each meeting, TranscripTonic will send the meeting details, transcript, and chat messages to your n8n workflow. This workflow will then process the data and create a new item in a specified Notion database, keeping your meeting notes organized and accessible.
 
 <br />
 <br />
+
 
 ## Part 1: Setting up your Notion Database
 
@@ -27,13 +26,14 @@ First, let's prepare your Notion workspace to receive the meeting data.
     * You'll need specific properties to store the meeting information. Click on the property names to rename them and select their types. We recommend the following:
         * **Name** (Title): This will be the meeting title (e.g., "Transcript - Meeting with Client X").
         * **Date** (Date): To store the meeting start time.
-        * **Summary** (Text or Rich text): For the AI-generated summary.
+        * **Summary** (Text or Rich text): For the summary.
         * **Transcript** (Text or Rich text): To store the full meeting transcript.
         * **Chat Messages** (Text or Rich text): To store the chat log.
         * **Meeting ID** (Text): A unique identifier if you want to reference meetings programmatically.
 
 <br />
 <br />
+
 
 ## Part 2: Setting up your n8n Workflow
 
@@ -54,22 +54,8 @@ Now, let's build the n8n workflow that will receive data from TranscripTonic and
         * **Response Mode:** Set to `Last Node`.
         * **Important:** Note the **Test URL** and **Production URL** displayed here. You'll use the **Test URL** for initial testing with TranscripTonic.
 
-4.  **Add an AI (e.g., OpenAI) Node for Summarization (Optional but Recommended):**
-    * If you want to summarize the transcript before sending it to Notion, add an AI node.
+4.  **Add a Notion Node:**
     * Click the **"+"** button after the Webhook node.
-    * Search for "OpenAI" (or your preferred AI service) and add the node.
-    * **Configure the OpenAI Node:**
-        * **Authentication:** Connect your OpenAI API key.
-        * **Model:** Choose a suitable model (e.g., `gpt-3.5-turbo`).
-        * **Prompt:** Craft a prompt to summarize the transcript. You'll reference the data from the Webhook node using expressions. For example:
-            ```
-            Please summarize the following meeting transcript into concise bullet points, highlighting key decisions and action items:
-            {{ $json.transcript }}
-            ```
-            You can also ask it to process `$json.chatMessages`.
-
-5.  **Add a Notion Node:**
-    * Click the **"+"** button after the Webhook node (or the OpenAI node if you added one).
     * Search for "**Notion**" and select the "Notion" node.
     * **Configure the Notion Node:**
         * **Authentication:** Click "New Credential" and connect your Notion workspace. You'll need to select the pages/databases n8n can access. Make sure your "Meeting Summaries" database is selected.
@@ -79,13 +65,14 @@ Now, let's build the n8n workflow that will receive data from TranscripTonic and
         * **Properties:** Map the data from the previous nodes to your Notion database properties using expressions:
             * **Name:** `{{ $json.meetingTitle }}` (or `Transcript - {{ $json.meetingTitle }}`)
             * **Date:** `{{ $json.meetingStartTimestamp }}`
-            * **Summary:** `{{ $json.summary || $node["OpenAI"].json.choices[0].message.content }}` (If using OpenAI, reference its output; otherwise, use a placeholder or leave blank if no summarization.)
+            * **Summary:** `{{ $json.summary }}` (or leave blank if no summarization)
             * **Transcript:** `{{ $json.transcript }}`
             * **Chat Messages:** `{{ $json.chatMessages }}`
             * **Meeting ID:** `{{ $json.meetingStartTimestamp + $json.meetingTitle }}` (You can create a simple unique ID)
 
 <br />
 <br />
+
 
 ## Part 3: Configuring your TranscripTonic Chrome extension (for testing)
 
@@ -106,6 +93,7 @@ Now, let's tell the TranscripTonic Chrome extension where to send the meeting da
 <br />
 <br />
 
+
 ## Part 4: Test your integration! 🚀
 
 The best way to confirm everything is working is to try it out.
@@ -120,11 +108,12 @@ The best way to confirm everything is working is to try it out.
     * **End the meeting.** TranscripTonic will send the data to the Test URL.
 
 3.  **Observe the workflow:**
-    * Switch back to your n8n workflow. You should see the data flowing through the nodes. The Webhook node should receive data, the OpenAI node should process it (if added), and the Notion node should attempt to create an entry.
+    * Switch back to your n8n workflow. You should see the data flowing through the nodes. The Webhook node should receive data, and the Notion node should attempt to create an entry.
     * Check your Notion database to ensure the data appeared correctly.
 
 <br />
 <br />
+
 
 ## Part 5: Activate your n8n Workflow (for live use)
 
@@ -142,6 +131,7 @@ Once you've confirmed everything is working with the Test URL, it's time to acti
 <br />
 <br />
 
+
 ## Troubleshooting tips
 
 * **No entry created in Notion?**
@@ -152,7 +142,7 @@ Once you've confirmed everything is working with the Test URL, it's time to acti
     * **Extension settings:** Make sure "Automatically post transcript..." is checked and "Simple webhook body" is selected in your TranscripTonic extension.
 
 * **Data is missing or malformed in Notion?**
-    * **n8n Node Configuration:** Re-examine the mapping in your Notion node in n8n. Ensure the expressions (`{{ $json.transcript }}`, etc.) correctly point to the data from the webhook (or AI node).
+    * **n8n Node Configuration:** Re-examine the mapping in your Notion node in n8n. Ensure the expressions (`{{ $json.transcript }}`, etc.) correctly point to the data from the webhook.
     * **Notion Property Types:** Double-check that the property types in your Notion database (e.g., "Text," "Date") match the type of data you're sending from n8n.
 
 If you follow these steps carefully, you'll have a seamless integration between TranscripTonic and Notion via n8n.
