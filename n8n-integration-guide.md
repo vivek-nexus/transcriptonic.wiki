@@ -2,6 +2,9 @@
 
 This guide will walk you through setting up your **TranscripTonic Chrome extension** to automatically process your meeting transcripts and chat messages using n8n, ultimately saving a version to a Notion database.
 
+> This guide was written with an LLM. Testing and review help is needed.
+
+
 <br />
 <br />
 
