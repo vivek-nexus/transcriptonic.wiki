@@ -128,13 +128,9 @@ function doPost(e) {
     // 5. Move the newly created Google Doc to the "TranscripTonic" folder.
     const file = DriveApp.getFileById(doc.getId());
 
-    // Remove the file from the root folder (where it's created by default).
-    // This is important to prevent duplicates in My Drive.
+    // Move the file from root to target folder
     const rootFolder = DriveApp.getRootFolder();
-    rootFolder.removeFile(file);
-
-    // Add the file to the target folder.
-    targetFolder.addFile(file);
+    file.moveTo(targetFolder);
 
     Logger.log(`Successfully created and moved document: ${docName} (ID: ${doc.getId()}) to folder: ${targetFolder.getName()}`);
 
