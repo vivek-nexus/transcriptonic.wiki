@@ -129,7 +129,6 @@ function doPost(e) {
     const file = DriveApp.getFileById(doc.getId());
 
     // Move the file from root to target folder
-    const rootFolder = DriveApp.getRootFolder();
     file.moveTo(targetFolder);
 
     Logger.log(`Successfully created and moved document: ${docName} (ID: ${doc.getId()}) to folder: ${targetFolder.getName()}`);
@@ -145,7 +144,6 @@ function doPost(e) {
   }
   return output;
 }
-
 ````
 
 3.  **Save your project:**
