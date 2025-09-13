@@ -1,6 +1,11 @@
-# Help me test Zoom support in TranscripTonic please?
+# Zoom beta testing
+Zoom support is coming soon! Please help test it?
 
-# Installing unpacked extension
+<br />
+<br />
+
+
+# Install unpacked extension
 1. Download the unpacked extension zip file from GitHub using this [link](https://raw.githubusercontent.com/vivek-nexus/transcriptonic/refs/heads/zoom/extension-unpacked.zip)
 2. Open `chrome://extensions` in a new Chrome tab
 3. Enable "Developer mode" from top right corner
@@ -12,5 +17,6 @@
 <br />
 
 # Known issues
-1. Captions have to be manually switched on in every meeting. Too complicated to solve in automated fashion at the moment.
-2. If the video of the person is ON, the meeting name will be a random hash. If at least once the same person speaks with video off, their name will be saved and will be used next time even their video is ON.
+1. Captions have to be manually switched on in every meeting. Too complicated to solve in an automated fashion at the moment.
+2. If the video of the person is ON, the person name is a random hash. If at least once the same person speaks with video OFF, their name will be saved and will be used next time even their video is ON.
+3. Chat messages are not be saved.
