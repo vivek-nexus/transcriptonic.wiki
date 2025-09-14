@@ -25,3 +25,4 @@ Zoom support is coming soon! :tada:  Get early access and share feedback.
 1. Captions have to be manually switched on in every meeting. Too complicated to solve in an automated fashion due to different variations of the Zoom UI.
 2. If the video of the person is ON, the person name in the transcript is a randomised hash. If the same person speaks with video OFF at some point, then their name will be saved and will be used next time even their video is ON.
 3. Chat messages are not saved.
+4. Transcript may be inaccurate in a small number of edge cases.
