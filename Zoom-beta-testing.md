@@ -1,5 +1,4 @@
-:tada: :tada: :tada:   Zoom support is coming soon! 
-Please help test it?
+Zoom support is coming soon! :tada:  Get early access and share feedback.
 
 > **If you find any bugs or have feedback, please [create an issue](https://github.com/vivek-nexus/transcriptonic/issues).**
 
