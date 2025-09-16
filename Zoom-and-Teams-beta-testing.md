@@ -36,3 +36,4 @@ If your calendar is connected to Zoom, use the Zoom web app so that you can join
 ## Teams
 1. Captions have to be manually switched on in every meeting.
 2. Chat messages are not saved.
+3. If meeting host selects the dropdown next to leave button and ends/leaves the call, transcript is not immediately downloaded. However, it will be auto recovered before start of next meeting or it can be manually recovered from the last 10 meetings page.
