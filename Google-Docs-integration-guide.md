@@ -68,7 +68,7 @@ function doPost(e) {
 
     // 3. Create a new Google Doc.
     // The document name will be the meeting title followed by the start date.
-    const docName = `${meetingSoftware} ${meetingSoftware ? ` t` : `T`}ranscript-${meetingTitle} at ${meetingStartTimestamp}`;
+    const docName = `${meetingSoftware}${meetingSoftware ? ` t` : `T`}ranscript-${meetingTitle} at ${meetingStartTimestamp}`;
     const doc = DocumentApp.create(docName);
     const body = doc.getBody();
 
