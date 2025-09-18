@@ -59,6 +59,7 @@ function doPost(e) {
     // 2. Extract data from the parsed webhook body using destructuring with default values.
     const {
       meetingTitle = "Untitled Meeting",
+      meetingSoftware = "",
       meetingStartTimestamp = "N/A",
       meetingEndTimestamp = "N/A",
       transcript = "No transcript provided.",
@@ -67,7 +68,7 @@ function doPost(e) {
 
     // 3. Create a new Google Doc.
     // The document name will be the meeting title followed by the start date.
-    const docName = `Transcript-${meetingTitle} at ${meetingStartTimestamp}`;
+    const docName = `${meetingSoftware} ${meetingSoftware ? ` t` : `T`}ranscript-${meetingTitle} at ${meetingStartTimestamp}`;
     const doc = DocumentApp.create(docName);
     const body = doc.getBody();
 
@@ -107,6 +108,13 @@ function doPost(e) {
     const chatHeading = body.appendParagraph("Chat Messages");
     chatHeading.setHeading(DocumentApp.ParagraphHeading.HEADING2);
     body.appendParagraph(chatMessages);
+    body.appendParagraph("").setSpacingAfter(12); // Space after chat messages
+
+    // Horizontal Rule
+    body.appendHorizontalRule();
+    body.appendParagraph("").setSpacingAfter(12); // Space after rule
+
+    body.appendParagraph("Transcript saved using TranscripTonic Chrome extension (https://chromewebstore.google.com/detail/ciepnfnceimjehngolkijpnbappkkiag)")
 
     // Save and close the document to ensure changes are committed.
     doc.saveAndClose();
