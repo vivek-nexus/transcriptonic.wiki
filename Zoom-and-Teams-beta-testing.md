@@ -16,7 +16,7 @@ Zoom and Teams support is in beta! :tada:
 
 Zoom makes it extra hard to join a meeting in the browser and forces people to use the Zoom app :roll_eyes:. Here's how you can join a Zoom meeting in the browser:
 1. Cancel when prompted to open the app. 
-2. Click "Join" button again and cancel again :roll_eyes::roll_eyes:. Now you should see a button to join from your browser.
+2. Click "Join" button again and cancel again. Now you should see a button to join from your browser.
 
 If your calendar is connected to Zoom, use the Zoom web app so that you can join meetings directly from there, instead of clicking on a meeting link everytime.
 
