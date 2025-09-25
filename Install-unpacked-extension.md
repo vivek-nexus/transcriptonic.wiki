@@ -1,3 +1,9 @@
+<br />
+
+> [Learn more](https://github.com/vivek-nexus/transcriptonic/wiki/Why-does-TranscripTonic-sometimes-experience-a-sudden-downtime%3F) on why TranscripTonic experiences sudden downtimes
+
+<br />
+
 1. Download the unpacked extension zip file from GitHub using this [link](https://raw.githubusercontent.com/vivek-nexus/transcriptonic/refs/heads/main/extension-unpacked.zip)
 2. Open `chrome://extensions` in a new Chrome tab
 3. Enable "Developer mode" from top right corner
