@@ -4,7 +4,7 @@
 
 <br />
 
-1. Exit any active meeting.
+1. Exit any active meeting
 2. Download the unpacked extension zip file from GitHub using this [link](https://raw.githubusercontent.com/vivek-nexus/transcriptonic/refs/heads/main/extension-unpacked.zip)
 3. Open `chrome://extensions` in a new Chrome tab
 4. Enable "Developer mode" from top right corner
