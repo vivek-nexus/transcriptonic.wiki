@@ -1,3 +1,4 @@
+- Exit any active meeting
 - Open `chrome://extensions` in a new Chrome tab
 - Enable "Developer mode" from top right corner
 - A new menu bar will appear at the top of the page. Click the Update button.
