@@ -8,7 +8,7 @@ Zoom and Teams support is in beta! :tada:
 
 # Enable Zoom and Teams in beta
 1. Open the extension popup and enable Zoom/Teams transcripts.
-2. Allow for permission to access Zoom and Teams, when prompted.
+2. Approve permission to access Zoom and Teams, when prompted.
 3. Join a meeting in the browser.
 
 
@@ -34,5 +34,5 @@ If your calendar is connected to Zoom, use the Zoom web app so that you can join
 5. Transcript may be inaccurate in a small number of edge cases.
 
 ## Teams
-1. Captions have to be manually switched on in every meeting.
+1. Captions have to be manually switched on, if you are a guest.
 2. Chat messages are not saved.
