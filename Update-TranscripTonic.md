@@ -6,4 +6,4 @@ Once new bugs are discovered due to meeting UI changes, I come up with fixes qui
 
 # What can you do?
 - Wait for extension to auto update
-- Use [unpacked extension](https://github.com/vivek-nexus/transcriptonic/wiki/Install-unpacked-extension) until extension updates automatically
+- Use [unpacked extension](https://github.com/vivek-nexus/transcriptonic/wiki/Install-unpacked-extension) until you receive the update from Chrome store
