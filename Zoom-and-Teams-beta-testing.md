@@ -7,18 +7,12 @@ Zoom and Teams support is in beta! :tada:
 <br />
 
 # Enable Zoom and Teams in beta
-1. Open the extension popup and enable Zoom/Teams transcripts.
-2. Approve permission to access Zoom and Teams, when prompted.
+1. Open the extension popup and enable Teams/Zoom transcripts.
+2. Approve permission to access Teams/Zoom, when prompted.
 3. Join a meeting in the browser.
 
 
-**For Zoom**
-
-Zoom makes it extra hard to join a meeting in the browser and forces people to use the Zoom app :roll_eyes:. Here's how you can join a Zoom meeting in the browser:
-1. Cancel when prompted to open the app. 
-2. Click "Join" button again and cancel again. Now you should see a button to join from your browser.
-
-If your calendar is connected to Zoom, use the Zoom web app so that you can join meetings directly from there, instead of clicking on a meeting link everytime.
+The extension auto redirects Zoom meeting links to Zoom web client so that you don't have to manually do it everytime.
 
 <br />
 <br />
@@ -28,11 +22,10 @@ If your calendar is connected to Zoom, use the Zoom web app so that you can join
 # Known issues
 ## Zoom
 1. Captions have to be manually switched on in every meeting.
-2. If the video of the person speaking is ON, the person name in the transcript is a randomised hash. If the same person speaks with video OFF at some point, then their name will be saved and remembered in the future. So TranscripTonic learns and gets better over time.
-3. Person name is sometimes undefined.
-4. Chat messages are not saved.
-5. Transcript may be inaccurate in a small number of edge cases.
+2. Person name detection of people with video ON, is poor. Person name is sometimes undefined.
+3. Chat messages are not saved.
+4. Transcript may be inaccurate in a small number of edge cases.
 
 ## Teams
-1. Captions have to be manually switched on, if you are a guest.
+1. If you are a guest, captions have to be manually switched on, .
 2. Chat messages are not saved.
