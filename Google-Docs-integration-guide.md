@@ -27,7 +27,7 @@ This script acts as the bridge between the TranscripTonic extension and Google D
 
 <br />
 
-````
+```js
 /**
  * This script serves as a web app endpoint to receive webhook data,
  * create a Google Doc from it, and save it to a specific Google Drive folder.
@@ -152,7 +152,7 @@ function doPost(e) {
   }
   return output;
 }
-````
+```
 
 3.  **Save your project:**
 
